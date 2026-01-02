@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceVista — Transform Audio into Visual Masterpieces</title>
+    <meta name="description"
+        content="Create stunning videos from your audio with beautiful templates, auto-captions, and custom branding. Free, browser-based, no signup required.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-3"></div>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="20" r="18" stroke="url(#logoGrad)" stroke-width="2" />
+                        <path d="M15 14L28 20L15 26V14Z" fill="url(#logoGrad)" />
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40">
+                                <stop stop-color="#a855f7" />
+                                <stop offset="1" stop-color="#6366f1" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">VoiceVista</span>
+            </div>
+            <div class="header-tagline">Transform Audio into Visual Masterpieces</div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Step Indicators -->
+            <div class="steps-indicator">
+                <div class="step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <span class="step-label">Upload</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="2">
+                    <div class="step-number">2</div>
+                    <span class="step-label">Customize</span>
+                </div>
+                <div class="step-line"></div>
+                <div class="step" data-step="3">
+                    <div class="step-number">3</div>
+                    <span class="step-label">Export</span>
+                </div>
+            </div>
+
+            <!-- Content Panels -->
+            <div class="panels-container">
+                <!-- Left Panel: Controls -->
+                <div class="control-panel glass-card">
+                    <!-- Step 1: Upload Section -->
+                    <section class="panel-section upload-section active" id="uploadSection">
+                        <h2 class="section-title">
+                            <span class="section-icon">📁</span>
+                            Upload Your Media
+                        </h2>
+                        <p class="section-desc">Drop a video or audio file to get started</p>
+
+                        <div class="upload-zone" id="uploadZone">
+                            <div class="upload-zone-content">
+                                <div class="upload-icon">
+                                    <svg viewBox="0 0 64 64" fill="none">
+                                        <circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="2"
+                                            stroke-dasharray="4 4" opacity="0.3" />
+                                        <path d="M32 20V44M20 32L32 20L44 32" stroke="currentColor" stroke-width="2.5"
+                                            stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                                <p class="upload-text">Drag & drop your file here</p>
+                                <p class="upload-subtext">or click to browse</p>
+                                <div class="upload-formats">MP4, MOV, WEBM, MP3, WAV, OGG</div>
+                            </div>
+                            <input type="file" id="fileInput" accept="video/*,audio/*" hidden>
+                        </div>
+
+                        <div class="file-info hidden" id="fileInfo">
+                            <div class="file-icon">🎵</div>
+                            <div class="file-details">
+                                <span class="file-name" id="fileName">audio.mp3</span>
+                                <span class="file-size" id="fileSize">2.4 MB</span>
+                            </div>
+                            <button class="btn-icon" id="removeFile" title="Remove file">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 6L6 18M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="processing-status hidden" id="processingStatus">
+                            <div class="processing-spinner"></div>
+                            <span id="processingText">Extracting audio...</span>
+                        </div>
+
+                        <button class="btn btn-primary btn-next" id="toStep2" disabled>
+                            Continue to Customize
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </section>
+
+                    <!-- Step 2: Customize Section -->
+                    <section class="panel-section customize-section" id="customizeSection">
+                        <button class="btn-back" id="backToStep1">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 12H5M12 19l-7-7 7-7" />
+                            </svg>
+                            Back
+                        </button>
+
+                        <h2 class="section-title">
+                            <span class="section-icon">🎨</span>
+                            Customize Your Video
+                        </h2>
+
+                        <!-- Templates - NEW DESIGNS -->
+                        <div class="form-group">
+                            <label class="form-label">Choose Template</label>
+                            <div class="template-grid" id="templateGrid">
+                                <div class="template-card selected" data-template="aurora">
+                                    <div class="template-preview template-aurora">
+                                        <div class="template-preview-effect"></div>
+                                    </div>
+                                    <span class="template-name">Aurora</span>
+                                </div>
+                                <div class="template-card" data-template="midnight">
+                                    <div class="template-preview template-midnight">
+                                        <div class="template-preview-effect"></div>
+                                    </div>
+                                    <span class="template-name">Midnight</span>
+                                </div>
+                                <div class="template-card" data-template="nebula">
+                                    <div class="template-preview template-nebula">
+                                        <div class="template-preview-effect"></div>
+                                    </div>
+                                    <span class="template-name">Nebula</span>
+                                </div>
+                                <div class="template-card" data-template="carbon">
+                                    <div class="template-preview template-carbon">
+                                        <div class="template-preview-effect"></div>
+                                    </div>
+                                    <span class="template-name">Carbon</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Title Input -->
+                        <div class="form-group">
+                            <label class="form-label" for="videoTitle">Video Title</label>
+                            <input type="text" id="videoTitle" class="form-input"
+                                placeholder="Enter your video title...">
+                        </div>
+
+                        <!-- Subtitle Input -->
+                        <div class="form-group">
+                            <label class="form-label" for="videoSubtitle">Subtitle (Optional)</label>
+                            <input type="text" id="videoSubtitle" class="form-input" placeholder="Enter a subtitle...">
+                        </div>
+
+                        <!-- Logo Upload -->
+                        <div class="form-group">
+                            <label class="form-label">Logo / Photo (Optional)</label>
+                            <div class="logo-upload-zone" id="logoUploadZone">
+                                <div class="logo-upload-content" id="logoUploadContent">
+                                    <svg viewBox="0 0 48 48" fill="none">
+                                        <rect x="4" y="8" width="40" height="32" rx="4" stroke="currentColor"
+                                            stroke-width="2" />
+                                        <circle cx="16" cy="20" r="4" stroke="currentColor" stroke-width="2" />
+                                        <path d="M4 32l10-10 8 8 12-12 10 10" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" />
+                                    </svg>
+                                    <span>Upload Logo</span>
+                                </div>
+                                <img id="logoPreview" class="logo-preview hidden" alt="Logo preview">
+                            </div>
+                            <input type="file" id="logoInput" accept="image/*" hidden>
+                        </div>
+
+                        <!-- Logo Size Slider -->
+                        <div class="form-group hidden" id="logoSizeGroup">
+                            <label class="form-label">Logo Size</label>
+                            <input type="range" id="logoSize" class="form-range" min="50" max="300" value="150">
+                        </div>
+
+                        <!-- Captions Toggle -->
+                        <div class="form-group">
+                            <label class="form-label">Auto-Captions</label>
+                            <div class="caption-toggle">
+                                <label class="switch">
+                                    <input type="checkbox" id="captionsEnabled" checked>
+                                    <span class="slider"></span>
+                                </label>
+                                <span class="caption-toggle-label">Enable during playback</span>
+                            </div>
+                            <p class="form-hint">Click "Play Preview" to generate captions from audio (requires Chrome)
+                            </p>
+                        </div>
+
+                        <button class="btn btn-primary btn-next" id="toStep3">
+                            Continue to Preview
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </section>
+
+                    <!-- Step 3: Export Section -->
+                    <section class="panel-section export-section" id="exportSection">
+                        <button class="btn-back" id="backToStep2">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 12H5M12 19l-7-7 7-7" />
+                            </svg>
+                            Back
+                        </button>
+
+                        <h2 class="section-title">
+                            <span class="section-icon">🎬</span>
+                            Preview & Export
+                        </h2>
+
+                        <div class="export-controls">
+                            <button class="btn btn-secondary" id="playPreview">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M8 5v14l11-7z" />
+                                </svg>
+                                Play Preview
+                            </button>
+                            <button class="btn btn-secondary" id="pausePreview" style="display: none;">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M6 4h4v16H6zM14 4h4v16h-4z" />
+                                </svg>
+                                Pause
+                            </button>
+                        </div>
+
+                        <div class="caption-status" id="captionStatus">
+                            <div class="caption-status-icon">🎤</div>
+                            <span id="captionStatusText">Click Play to start audio & generate captions</span>
+                        </div>
+
+                        <div class="export-progress hidden" id="exportProgress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <span class="progress-text" id="progressText">Preparing export...</span>
+                        </div>
+
+                        <button class="btn btn-gradient btn-export" id="exportBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                            </svg>
+                            Export Video
+                        </button>
+                    </section>
+                </div>
+
+                <!-- Right Panel: Preview -->
+                <div class="preview-panel glass-card">
+                    <div class="preview-header">
+                        <h3>Live Preview</h3>
+                        <div class="preview-resolution">1920 × 1080</div>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="previewCanvas" width="1920" height="1080"></canvas>
+                        <div class="canvas-placeholder" id="canvasPlaceholder">
+                            <div class="placeholder-icon">
+                                <svg viewBox="0 0 80 80" fill="none">
+                                    <rect x="8" y="16" width="64" height="48" rx="4" stroke="currentColor"
+                                        stroke-width="2" />
+                                    <circle cx="40" cy="40" r="12" stroke="currentColor" stroke-width="2" />
+                                    <path d="M36 36l10 4-10 4V36z" fill="currentColor" />
+                                </svg>
+                            </div>
+                            <p>Your video preview will appear here</p>
+                        </div>
+                    </div>
+                    <audio id="audioPlayer" hidden></audio>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with ❤️ — 100% Free, No Signup Required</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="templates.js"></script>
+    <script src="captions.js"></script>
+    <script src="video-processor.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
